@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-034021-2C0A-OstmannInverseGoldbachConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3d362d972a9b690c7c3356d8b499ca757591decc135027e63adef04390cd01c0",
+      "source": {
+        "revision": "82f178e18b2dd8429e4233025403783911785572",
+        "path": "README.md",
+        "sha256": "92561c291032b76f91fb752b41d88a680b62568b87f935a9e06549ecf19a5317",
+        "authors": [
+          "Hans-Heinrich Ostmann"
+        ],
+        "locator": "Erdős, Some unsolved problems (1961), Problem 7, printed p. 225. Ostmann’s nonnegative-integer convention is stated in section 1.1 of Additive Zahlentheorie, Part I.",
+        "prior_credit": "Erdős credits Bernhard Hornfeck with proving that both summands in a hypothetical decomposition are infinite. OpenAI’s 2026 preprint gives the full nonnegative-integer result as Theorem 1.1. The fixed Lean proof is Ostmann.main."
+      },
+      "reading": {
+        "en": {
+          "statement": "Write $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$ and let $P$ be the set of positive primes. For $A,B\\subseteq\\mathbb{N}_0$, put $A+B=\\{a+b:a\\in A,\\ b\\in B\\}$. The symmetric difference $(A+B)\\triangle P$ consists of the integers belonging to exactly one of $A+B$ and $P$. The conjecture asserts that this symmetric difference is infinite whenever each summand has at least two elements.",
+          "title": "Ostmann's Inverse Goldbach Conjecture",
+          "value": "The formal statement requires two distinct elements in each summand and tests both directions of agreement with the primes. It records the full conjecture independently of the reduction to infinite summands."
+        },
+        "zh": {
+          "statement": "记 $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$，令 $P$ 为正素数的集合。对 $A,B\\subseteq\\mathbb{N}_0$，记 $A+B=\\{a+b:a\\in A,\\ b\\in B\\}$。对称差 $(A+B)\\triangle P$ 由恰好属于 $A+B$ 和 $P$ 之一的整数构成。猜想断言，只要每个加数集合至少含两个元素，这个对称差就是无限集。",
+          "title": "奥斯特曼逆哥德巴赫猜想",
+          "value": "形式化要求每个加数集合至少含两个不同元素，并同时核对素数覆盖与合数排除。它保留了使用有限因子排除引理之前的完整猜想。"
+        }
+      }
+    }
+  }
 }
