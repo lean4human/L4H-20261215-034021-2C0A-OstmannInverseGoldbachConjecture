@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero can be an addend and one can be a sum. Both may occur as nonprime discrepancies and together account for at most two values.",
+      "clause": "domain-and-primes",
+      "conclusion": "The prime set on line 7 implements the positive-prime set P in the English and Chinese statements.",
+      "definitions": "Lean's ℕ starts at zero. Nat.Prime selects the positive primes in that universe and excludes zero and one.",
+      "dependencies": "Ostmann's Springer preview, Part I, section 1.1, printed page 1, directly defines the nonnegative universe and its positive subset.",
+      "hypotheses": "Both summands may include zero. Ostmann's convention permits finite and infinite sets, while separate nontriviality hypotheses specify the minimum size.",
+      "nonvacuity": "The domain contains actual qualifying sets such as {0, 1} and {1, 2}, and P is the usual infinite prime set.",
+      "quantifiers": "The universal quantifier on line 6 ranges independently over two subsets of Lean's natural numbers, and the prime set comprehension ranges over those same numbers.",
+      "scope_and_credit": "Erdős's printed wording in 1961 is 'integers'. The reviewed scope uses Ostmann's own published nonnegative convention and OpenAI Theorem 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal sums from different index pairs give one set member. Repeated representations are counted once when taking the symmetric difference.",
+      "clause": "sumset",
+      "conclusion": "The sumset used in line 7 is precisely the set of numbers of the form a_i+b_j in Er61 Problem 7 under Ostmann's convention.",
+      "definitions": "Pointwise set addition collects all values a+b with a in A and b in B. The formula has the same meaning in both languages.",
+      "dependencies": "The frozen target uses Mathlib pointwise addition. OpenAI Defs.lean lines 27–30 records the membership equivalence explicitly.",
+      "hypotheses": "Line 3 opens the Pointwise scope and line 6 fixes both operands as Set ℕ. Their nontriviality is supplied independently.",
+      "nonvacuity": "For A={0,1} and B={1,2}, the sumset is {1,2,3}. The value 2 has two representations and still contributes only one element.",
+      "quantifiers": "For each universally quantified pair A and B, membership of n in their pointwise sum asserts the existence of one member of each set whose sum is n.",
+      "scope_and_credit": "This is the binary sum in Er61 page 225 and the first question of the Ostmann paragraph on ErGr80 page 85. Ostmann §1.1 defines set sums on printed pages 1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty summand or a singleton fails its own hypothesis. For example, {0}+P=P, which explains the exclusion of singletons.",
+      "clause": "two-distinct-elements-each",
+      "conclusion": "The infinitude conclusion applies to the entire admissible domain, including pairs with finite summands.",
+      "definitions": "For a set of naturals, Set.Nontrivial is the existence of two distinct elements belonging to that set.",
+      "dependencies": "Er61 Problem 7 explicitly says 'each having at least two elements'. OpenAI Result.lean line 14 uses the same pair of nontriviality hypotheses.",
+      "hypotheses": "The hypotheses require two distinct elements in each summand. They allow exactly two elements, larger finite sets and infinite sets.",
+      "nonvacuity": "The pair A={0,1}, B={1,2} meets both hypotheses. The formal statement covers this pair as well as infinite admissible pairs.",
+      "quantifiers": "The two implications impose separate requirements for every A and every B. The range of either quantified set is independent of the other.",
+      "scope_and_credit": "Erdős attributes finite-factor exclusion to Hornfeck on printed page 226. The full formulation retains finite nontrivial summands in its premises.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one may be extra sums even though they are neither prime nor composite. Their presence leaves the finite versus infinite distinction unchanged.",
+      "clause": "two-sided-disagreement",
+      "conclusion": "Finiteness of the symmetric difference is equivalent to both original finiteness conditions, since each component is a subset of the union.",
+      "definitions": "Symmetric difference is the union of the missed primes P∖(A+B) and the extra sums (A+B)∖P.",
+      "dependencies": "The symmDiff scope provides the notation at lines 3 and 7. Ostmann §1.1 defines eventual agreement by equality after a finite initial segment.",
+      "hypotheses": "The original candidate decomposition would miss finitely many primes and contain finitely many composites. The extra natural values zero and one form a finite set.",
+      "nonvacuity": "For A={0,1} and B=ℕ, all primes occur but infinitely many composite sums occur. For two finite summands infinitely many primes are missed.",
+      "quantifiers": "A value belongs to the disagreement set if it belongs to exactly one of P and A+B. This comparison is made for all values in the ambient set.",
+      "scope_and_credit": "Er61 page 225 gives the two tail requirements separately. ErGr80 page 85 states finite disagreement directly in the first question of the paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two infinite summands satisfy the size clauses automatically. OpenAI Lemma 2.2 excludes finite nontrivial factors from every hypothetical counterexample.",
+      "clause": "infinite-disagreement",
+      "conclusion": "Every eligible pair must have infinitely many discrepancies, by missed primes, extra composite sums, or both.",
+      "definitions": "On ℕ a set is infinite exactly when it is not finite. Finite symmetric difference is equivalent to agreement for all sufficiently large n.",
+      "dependencies": "OpenAI Lemma 2.2 and Theorem 2.3 yield Theorem 1.1. Fixed Result.lean lines 14–16 cites Assembly.lean lines 8–15 for the same reduction.",
+      "hypotheses": "Only the two nontriviality conditions qualify the universal statement. The finite-factor result is used to justify the equivalent historical reformulation.",
+      "nonvacuity": "Two finite two-element summands have finite sumset and leave infinitely many primes uncovered, so the formula applies to a concrete pair.",
+      "quantifiers": "The assertion is universal on the admissible pairs. Its negation is existence of a pair with at least two elements in each summand and finite disagreement.",
+      "scope_and_credit": "The direction is a proof of the frozen universal proposition and a negative answer to ErGr80's existence question. OpenAI supplies the later full solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "634e8a63f6b1bc413689389e1bafb41b120a46796d69e6a1c2df0f12166a2730",
+  "repository": "lean4human/L4H-20261215-034021-2C0A-OstmannInverseGoldbachConjecture",
+  "reviewer_operation": "site-review-b14HVRZkBitrhkMD6bQ7aqOiF1gM_Jc41cOp8rn93Wg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er61 p. 225 Problem 7 says that the two increasing sequences each have at least two elements and conjectures the nonexistence of a pair giving all but finitely many primes and only finitely many composites. Under the nonnegative convention in Ostmann Part I §1.1, every admissible set is enumerated by such a sequence. In ℕ the finitely many composite sums plus any members of {0,1} account for the extra-sums side of finite disagreement. The missed primes account for the other side. Conversely finite symmetric difference forces both sides to be finite. Thus a counterexample to the frozen target is exactly a pair forbidden by the original conjecture in that convention. ErGr80 p. 85 asks for a pair of infinite summands with finite disagreement. Every such pair is nontrivial, and by OpenAI Lemma 2.2 any nontrivial pair with finite disagreement is infinite in both entries. Accordingly the two counterexample predicates are equivalent. The cited OpenAI theorem and fixed Lean declaration establish the frozen universal proposition over the full nontrivial range.",
+  "source_digest": "fb121acec373f644ed34bd71faa163003b524b9868471cb3aed22bad5a4a2089",
+  "target_id": "proposition"
+}
