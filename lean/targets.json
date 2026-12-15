@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3d362d972a9b690c7c3356d8b499ca757591decc135027e63adef04390cd01c0",
-      "source": {
-        "revision": "5a641469a380b06831624ae22ef271aa464c48fd",
-        "path": "README.md",
-        "sha256": "fb121acec373f644ed34bd71faa163003b524b9868471cb3aed22bad5a4a2089",
-        "authors": [
-          "Hans-Heinrich Ostmann"
-        ],
-        "locator": "Erdős, Some unsolved problems (1961), Problem 7, printed p. 225. Ostmann’s nonnegative-integer convention is stated in section 1.1 of Additive Zahlentheorie, Part I.",
-        "prior_credit": "Erdős credits Bernhard Hornfeck with proving that both summands in a hypothetical decomposition are infinite. OpenAI’s 2026 preprint gives the full nonnegative-integer result as Theorem 1.1. The fixed Lean proof is Ostmann.main."
-      },
       "reading": {
         "en": {
           "statement": "Write $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$ and let $P$ be the set of positive primes. For $A,B\\subseteq\\mathbb{N}_0$, put $A+B=\\{a+b:a\\in A,\\ b\\in B\\}$. The symmetric difference $(A+B)\\triangle P$ consists of the integers belonging to exactly one of $A+B$ and $P$. The conjecture asserts that this symmetric difference is infinite whenever each summand has at least two elements.",
@@ -35,7 +23,43 @@
           "title": "奥斯特曼逆哥德巴赫猜想",
           "value": "形式化要求每个加数集合至少含两个不同元素，并同时核对素数覆盖与合数排除。它保留了使用有限因子排除引理之前的完整猜想。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Empty and singleton summands fail Nontrivial. Zero and one may belong to the sumset and affect only finitely many exceptions. Two finite admissible summands cannot cover all but finitely many primes. Either finite nontrivial summand in a hypothetical eventual equality is excluded by Lemma 2.2.",
+        "correspondence": {
+          "conclusion": "The symmetric difference of the sumset and the primes has infinitely many elements. Classically this is the nonexistence of a pair with finite disagreement.",
+          "correspondence": "The two requirements of Er61 match finite disagreement because the missed primes are one component of the symmetric difference and the extra sums consist of composites and possibly zero and one. An increasing sequence and its set of terms encode the same summand in the nonnegative universe.",
+          "definitions": "Ostmann, Additive Zahlentheorie I, §1.1, printed pp. 1–2, defines the ambient nonnegative integers, eventual agreement and sums of sets. The frozen statement uses the positive prime set and ordinary pointwise set addition.",
+          "hypotheses": "Both summands range over Set ℕ and each is Nontrivial. Either summand can be finite, and the same pair of conditions appears in both languages.",
+          "reviewer": "site-review-b14HVRZkBitrhkMD6bQ7aqOiF1gM_Jc41cOp8rn93Wg",
+          "scope": "This is the full original binary conjecture in Ostmann's published nonnegative universe. The first question on ErGr80 p. 85 is equivalent by finite-factor exclusion. Adjacent Straus and positive-density questions have their own premises and conclusions.",
+          "source_statement": "Er61, Some unsolved problems, printed p. 225, Problem 7, records Ostmann's nonexistence conjecture. Printed p. 226 opens with Hornfeck's reduction. ErGr80, printed p. 85, states the infinite-summands existence question in the paragraph beginning “The following very nice problem is due to Ostmann.”"
+        },
+        "dependencies": "Frozen Target.lean imports Mathlib and opens Pointwise and symmDiff. The external scope assessment uses the identified printed texts, OpenAI Theorem 1.1, Lemma 2.2 and Theorem 2.3 and the fixed declaration OAI.Ostmann.main. The review is textual and mathematical, with KaTeX rendering of the saved bilingual statements.",
+        "domains": "The comparison uses Ostmann's §1.1 convention, including zero and allowing finite or infinite sets. Er61 literally says 'integers'. The equivalence established here is in Ostmann's nonnegative universe.",
+        "evidence": {
+          "audit_sha256": "eb73abeaf70e1a762267eae88e1b10464fa1355ba200cd5f9f1012699770754d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "634e8a63f6b1bc413689389e1bafb41b120a46796d69e6a1c2df0f12166a2730"
+        },
+        "nonvacuity": "A={0,1} and B={1,2} satisfy both size requirements. A={0,1} and B=ℕ cover every prime and also have infinitely many extra composite sums, illustrating why agreement tests both inclusions.",
+        "preparer": "site-publication-5a641469a380b06831624ae22ef271aa464c48fd",
+        "reviewer": "site-review-b14HVRZkBitrhkMD6bQ7aqOiF1gM_Jc41cOp8rn93Wg",
+        "source_sha256": "fb121acec373f644ed34bd71faa163003b524b9868471cb3aed22bad5a4a2089",
+        "target_digest": "3d362d972a9b690c7c3356d8b499ca757591decc135027e63adef04390cd01c0"
+      },
+      "source": {
+        "authors": [
+          "Hans-Heinrich Ostmann"
+        ],
+        "locator": "Erdős, Some unsolved problems (1961), Problem 7, printed p. 225. Ostmann’s nonnegative-integer convention is stated in section 1.1 of Additive Zahlentheorie, Part I.",
+        "path": "README.md",
+        "prior_credit": "Erdős credits Bernhard Hornfeck with proving that both summands in a hypothetical decomposition are infinite. OpenAI’s 2026 preprint gives the full nonnegative-integer result as Theorem 1.1. The fixed Lean proof is Ostmann.main.",
+        "revision": "5a641469a380b06831624ae22ef271aa464c48fd",
+        "sha256": "fb121acec373f644ed34bd71faa163003b524b9868471cb3aed22bad5a4a2089"
+      },
+      "state": "ready",
+      "target_digest": "3d362d972a9b690c7c3356d8b499ca757591decc135027e63adef04390cd01c0"
     }
   }
 }
