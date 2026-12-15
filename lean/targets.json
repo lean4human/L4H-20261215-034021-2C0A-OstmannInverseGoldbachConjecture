@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "3d362d972a9b690c7c3356d8b499ca757591decc135027e63adef04390cd01c0",
       "source": {
-        "revision": "82f178e18b2dd8429e4233025403783911785572",
+        "revision": "5a641469a380b06831624ae22ef271aa464c48fd",
         "path": "README.md",
-        "sha256": "92561c291032b76f91fb752b41d88a680b62568b87f935a9e06549ecf19a5317",
+        "sha256": "fb121acec373f644ed34bd71faa163003b524b9868471cb3aed22bad5a4a2089",
         "authors": [
           "Hans-Heinrich Ostmann"
         ],
